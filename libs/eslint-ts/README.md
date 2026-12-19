@@ -67,6 +67,13 @@ Swap `eslint` for `eslint-ts` in your scripts:
 - This is a compatibility shim, not a replacement for official `typescript-eslint` TS 7
   support — drop `eslint-ts` as soon as that lands.
 
+## Credits
+
+The original idea for this compatibility approach — running `typescript-eslint` against a
+bundled TypeScript 6 while the project stays on TypeScript 7 — belongs to
+[Hugo](https://github.com/hugoms154); `eslint-ts` is our implementation of that same
+solution.
+
 ## License
 
 MIT
