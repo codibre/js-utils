@@ -1,0 +1,49 @@
+{
+  "name": "eslint-ts",
+  "version": "0.1.0",
+  "description": "Run ESLint with a bundled TypeScript 6 while your project stays on TypeScript 7 — a typescript-eslint compatibility shim.",
+  "bin": {
+    "eslint-ts": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prebuild": "rimraf dist",
+    "build": "tsup",
+    "test": "tsup && jest --runInBand",
+    "lint": "pnpm run lint:format && pnpm run lint:style",
+    "lint:fix": "pnpm run lint:format:fix && pnpm run lint:style:fix",
+    "lint:format": "prettier --check '**/{src,test}/**/*.ts'",
+    "lint:format:fix": "prettier --write '**/{src,test}/**/*.ts'",
+    "lint:style": "eslint",
+    "lint:style:fix": "eslint --fix",
+    "lint:staged": "lint-staged"
+  },
+  "dependencies": {
+    "typescript6": "npm:typescript@^6.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "eslint",
+    "typescript",
+    "ts6",
+    "ts7",
+    "typescript-eslint",
+    "compatibility",
+    "shim",
+    "lint"
+  ],
+  "author": "Farenheith",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codibre/js-utils.git"
+  },
+  "bugs": {
+    "url": "https://github.com/codibre/js-utils/issues"
+  },
+  "homepage": "https://github.com/codibre/js-utils/tree/main/libs/eslint-ts#readme"
+}
