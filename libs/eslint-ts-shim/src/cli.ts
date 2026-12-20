@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// eslint-ts — run ESLint with a bundled TypeScript 6 even when the project is
+// eslint-ts-shim — run ESLint with a bundled TypeScript 6 even when the project is
 // on TypeScript 7.
 //
 // Strategy: locate the host project's own eslint (so the project's config,
 // plugins and rules are used unchanged), then start it in a child process with
-// this package's TS6 shim preloaded. The shim remaps `typescript` to eslint-ts's
+// this package's TS6 shim preloaded. The shim remaps `typescript` to eslint-ts-shim's
 // bundled TS 6, so typescript-eslint keeps working even though the project
 // pins TypeScript 7.
 

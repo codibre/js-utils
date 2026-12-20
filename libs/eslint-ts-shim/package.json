@@ -1,5 +1,5 @@
 {
-  "name": "eslint-ts",
+  "name": "eslint-ts-shim",
   "version": "0.1.0",
   "description": "Run ESLint with a bundled TypeScript 6 while your project stays on TypeScript 7 — a typescript-eslint compatibility shim.",
   "bin": {
@@ -45,5 +45,5 @@
   "bugs": {
     "url": "https://github.com/codibre/js-utils/issues"
   },
-  "homepage": "https://github.com/codibre/js-utils/tree/main/libs/eslint-ts#readme"
+  "homepage": "https://github.com/codibre/js-utils/tree/main/libs/eslint-ts-shim#readme"
 }
