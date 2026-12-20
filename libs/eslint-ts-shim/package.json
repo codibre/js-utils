@@ -1,6 +1,6 @@
 {
   "name": "eslint-ts-shim",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run ESLint with a bundled TypeScript 6 while your project stays on TypeScript 7 — a typescript-eslint compatibility shim.",
   "bin": {
     "eslint-ts": "dist/cli.js"
