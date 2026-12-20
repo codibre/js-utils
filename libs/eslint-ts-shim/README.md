@@ -1,16 +1,16 @@
-# eslint-ts
+# eslint-ts-shim
 
 Run ESLint with a bundled **TypeScript 6** while your project stays on **TypeScript 7**.
 
 `typescript-eslint` does not support TypeScript 7 yet — but your project needs to be on it.
-`eslint-ts` is a thin wrapper around `eslint` that forces the TypeScript version used by
+`eslint-ts-shim` is a thin wrapper around `eslint` that forces the TypeScript version used by
 `typescript-eslint` to 6, leaving everything else untouched: your eslint config, plugins,
-rules, and the project's own `typescript`.
+rules, and the project's own `typescript`. It installs an `eslint-ts` command.
 
 ## Why?
 
 Your project needs TypeScript 7, but `typescript-eslint` hasn't caught up yet. Pinning the
-whole project back to TS 6 is not an option. `eslint-ts` swaps the TypeScript version *only*
+whole project back to TS 6 is not an option. `eslint-ts-shim` swaps the TypeScript version *only*
 for the eslint process — the project itself keeps running TS 7 for build and type-check.
 
 ## How it works
@@ -19,17 +19,17 @@ for the eslint process — the project itself keeps running TS 7 for build and t
    verbatim.
 2. It starts `eslint` in a child process with a tiny preload (`ts6-shim`).
 3. The shim intercepts `require('typescript')` and resolves it to the **TypeScript 6** copy
-   bundled with `eslint-ts` — never the project's TS 7.
+   bundled with `eslint-ts-shim` — never the project's TS 7.
 
 Result: `eslint` + `typescript-eslint` run against TS 6, while the project stays on TS 7.
 
 ## Installation
 
 ```bash
-pnpm add -D eslint-ts
+pnpm add -D eslint-ts-shim
 ```
 
-`eslint-ts` does **not** bundle eslint or `@typescript-eslint` — it uses what is already in
+`eslint-ts-shim` does **not** bundle eslint or `@typescript-eslint` — it uses what is already in
 your project. Make sure both are installed.
 
 ## Usage
@@ -63,15 +63,15 @@ Swap `eslint` for `eslint-ts` in your scripts:
 
 - The shim remaps the bare `typescript` specifier only. Deep subpath imports
   (e.g. `typescript/lib/...`) are not redirected.
-- `eslint-ts` uses the host project's `eslint`; it does not ship its own.
+- `eslint-ts-shim` uses the host project's `eslint`; it does not ship its own.
 - This is a compatibility shim, not a replacement for official `typescript-eslint` TS 7
-  support — drop `eslint-ts` as soon as that lands.
+  support — drop `eslint-ts-shim` as soon as that lands.
 
 ## Credits
 
 The original idea for this compatibility approach — running `typescript-eslint` against a
 bundled TypeScript 6 while the project stays on TypeScript 7 — belongs to
-[Hugo](https://github.com/hugoms154); `eslint-ts` is our implementation of that same
+[Hugo](https://github.com/hugoms154); `eslint-ts-shim` is our implementation of that same
 solution.
 
 ## License

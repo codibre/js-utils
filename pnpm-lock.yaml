@@ -281,7 +281,7 @@ importers:
         specifier: ^5.9.2
         version: 5.9.2
 
-  libs/eslint-ts:
+  libs/eslint-ts-shim:
     dependencies:
       typescript6:
         specifier: npm:typescript@^6.0.0
